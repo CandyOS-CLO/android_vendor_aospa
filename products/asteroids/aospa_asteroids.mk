@@ -26,25 +26,24 @@ PRODUCT_SYSTEM_NAME := Asteroids
 # Bootanimation resolution
 TARGET_BOOT_ANIMATION_RES := 1080
 
-# Keep device identity while generating fingerprints/descriptions for this build.
-# Stock vendor/ODM firmware identities remain in the device SKU properties.
+# Build identity of the stock release this device tree is based on (C5.0-261209-1815).
+# ro.build.fingerprint stays unset: init derives it, including the region and Pro name.
+STOCK_BUILD_ID := CQ2A.260522.002-CP2A.260605.016
+STOCK_BUILD_NUMBER := 2612091815
+
+BUILD_FINGERPRINT := $(PRODUCT_BRAND)/Asteroids/Asteroids:17/$(STOCK_BUILD_ID)/$(STOCK_BUILD_NUMBER):$(TARGET_BUILD_VARIANT)/release-keys
+BUILD_SYSTEM_FINGERPRINT := $(BUILD_FINGERPRINT)
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="qssi_64-user 17 CQ2A.260522.002-CP2A.260605.016 2610232146 release-keys" \
-    BuildFingerprint=Nothing/Asteroids/Asteroids:14/UKQ1.260129.001/2610232146:user/release-keys \
-    BuildFlavor=Asteroids-user \
-    BuildSystemFingerprint=Nothing/Asteroids/Asteroids:14/UKQ1.260129.001/2610232146:user/release-keys \
+    AospaDevice=asteroids \
+    BuildDesc="qssi_64-$(TARGET_BUILD_VARIANT) 17 $(STOCK_BUILD_ID) $(STOCK_BUILD_NUMBER) release-keys" \
+    BuildFlavor=qssi_64-$(TARGET_BUILD_VARIANT) \
+    BuildId=$(STOCK_BUILD_ID) \
+    BuildNumber=$(STOCK_BUILD_NUMBER) \
     DeviceName=Asteroids \
     DeviceProduct=Asteroids \
     SystemDevice=Asteroids \
     SystemName=Asteroids
-
-PRODUCT_SYSTEM_PROPERTIES += \
-    ro.build.display.id=$(BUILD_ID) \
-    ro.build.fingerprint=Nothing/Asteroids/Asteroids:14/UKQ1.260129.001/2610232146:user/release-keys
-
-# The product partition has its own copy, which overrides the system one.
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.build.display.id=$(BUILD_ID)
 
 PRODUCT_GMS_CLIENTID_BASE := android-nothing
 
