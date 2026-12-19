@@ -12,6 +12,7 @@ PRODUCT_MAKEFILES += \
     $(LOCAL_DIR)/bladerunner/aospa_bladerunner.mk \
     $(LOCAL_DIR)/davinci/aospa_davinci.mk \
     $(LOCAL_DIR)/dubai/aospa_dubai.mk \
+    $(LOCAL_DIR)/frogger/aospa_frogger.mk \
     $(LOCAL_DIR)/fuxi/aospa_fuxi.mk \
     $(LOCAL_DIR)/ishtar/aospa_ishtar.mk \
     $(LOCAL_DIR)/lahaina/aospa_lahaina.mk \
@@ -48,6 +49,8 @@ COMMON_LUNCH_CHOICES += \
     aospa_bladerunner-userdebug \
     aospa_davinci-userdebug \
     aospa_dubai-userdebug \
+    aospa_frogger-user \
+    aospa_frogger-userdebug \
     aospa_fuxi-userdebug \
     aospa_ishtar-userdebug \
     aospa_lahaina-userdebug \
