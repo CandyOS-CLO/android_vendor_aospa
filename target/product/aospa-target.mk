@@ -141,11 +141,6 @@ PRODUCT_PACKAGES += \
     ParanoidPapers \
     ParanoidSystemUI
 
-# Paranoid Hub (OTA)
-ifneq ($(filter STABLE BETA,$(AOSPA_BUILDTYPE)),)
-PRODUCT_PACKAGES += ParanoidHub
-endif
-
 # Paranoid Sense (declaring face unlock without the app leaves system_server waiting for it)
 ifneq ($(wildcard packages/apps/ParanoidSense),)
 PRODUCT_PACKAGES += \
