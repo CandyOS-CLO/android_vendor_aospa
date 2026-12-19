@@ -179,7 +179,7 @@ fi
 TIME_START=$(date +%s.%N)
 
 # Friendly logging to tell the user everything is working fine is always nice
-echo -e "${CLR_BLD_GRN}Building AOSPA $AOSPA_DISPLAY_VERSION for $DEVICE${CLR_RST}"
+echo -e "${CLR_BLD_GRN}Building CandyOS $AOSPA_DISPLAY_VERSION for $DEVICE${CLR_RST}"
 echo -e "${CLR_GRN}Start time: $(date)${CLR_RST}"
 echo -e ""
 
@@ -246,20 +246,20 @@ elif [ "${KEY_MAPPINGS}" ]; then
     echo -e "${CLR_BLD_BLU}Signing target files apks${CLR_RST}"
     sign_target_files_apks -o -d $KEY_MAPPINGS \
         "$OUT"/obj/PACKAGING/target_files_intermediates/aospa_$DEVICE-target_files.zip \
-        aospa-$AOSPA_VERSION-signed-target_files.zip
+        candyos-$AOSPA_VERSION-signed-target_files.zip
 
     checkExit
 
     echo -e "${CLR_BLD_BLU}Generating signed install package${CLR_RST}"
     ota_from_target_files -k $KEY_MAPPINGS/releasekey \
         --block ${INCREMENTAL} \
-        aospa-$AOSPA_VERSION-signed-target_files.zip \
-        aospa-$AOSPA_VERSION.zip
+        candyos-$AOSPA_VERSION-signed-target_files.zip \
+        candyos-$AOSPA_VERSION.zip
 
     checkExit
 
-    cp -f aospa-$AOSPA_VERSION.zip "$OUT"/aospa-$AOSPA_VERSION.zip 2>/dev/null || true
-    echo "Package Complete: aospa-$AOSPA_VERSION.zip ($OUT/aospa-$AOSPA_VERSION.zip)"
+    cp -f candyos-$AOSPA_VERSION.zip "$OUT"/candyos-$AOSPA_VERSION.zip 2>/dev/null || true
+    echo "Package Complete: candyos-$AOSPA_VERSION.zip ($OUT/candyos-$AOSPA_VERSION.zip)"
 
     if [ "$DELTA_TARGET_FILES" ]; then
         # die if base target doesn't exist
@@ -269,16 +269,16 @@ elif [ "${KEY_MAPPINGS}" ]; then
         fi
         ota_from_target_files -k $KEY_MAPPINGS/releasekey \
             --block --incremental_from $DELTA_TARGET_FILES \
-            aospa-$AOSPA_VERSION-signed-target_files.zip \
-            aospa-$AOSPA_VERSION-delta.zip
+            candyos-$AOSPA_VERSION-signed-target_files.zip \
+            candyos-$AOSPA_VERSION-delta.zip
         checkExit
     fi
 
     if [ "$FLAG_IMG_ZIP" = 'y' ]; then
         echo -e "${CLR_BLD_BLU}Generating signed fastboot package${CLR_RST}"
         img_from_target_files \
-            aospa-$AOSPA_VERSION-signed-target_files.zip \
-            aospa-$AOSPA_VERSION-image.zip
+            candyos-$AOSPA_VERSION-signed-target_files.zip \
+            candyos-$AOSPA_VERSION-image.zip
         checkExit
     fi
 # Build rom package
@@ -290,14 +290,14 @@ elif [ "$FLAG_IMG_ZIP" = 'y' ]; then
     echo -e "${CLR_BLD_BLU}Generating install package${CLR_RST}"
     ota_from_target_files \
         "$OUT"/obj/PACKAGING/target_files_intermediates/aospa_$DEVICE-target_files.zip \
-        aospa-$AOSPA_VERSION.zip
+        candyos-$AOSPA_VERSION.zip
 
     checkExit
 
     echo -e "${CLR_BLD_BLU}Generating fastboot package${CLR_RST}"
     img_from_target_files \
         "$OUT"/obj/PACKAGING/target_files_intermediates/aospa_$DEVICE-target_files.zip \
-        aospa-$AOSPA_VERSION-image.zip
+        candyos-$AOSPA_VERSION-image.zip
 
     checkExit
 
@@ -306,8 +306,8 @@ else
 
     checkExit
 
-    cp -f $OUT/aospa_$DEVICE-ota.zip $OUT/aospa-$AOSPA_VERSION.zip
-    echo "Package Complete: $OUT/aospa-$AOSPA_VERSION.zip"
+    cp -f $OUT/aospa_$DEVICE-ota.zip $OUT/candyos-$AOSPA_VERSION.zip
+    echo "Package Complete: $OUT/candyos-$AOSPA_VERSION.zip"
 fi
 echo -e ""
 
